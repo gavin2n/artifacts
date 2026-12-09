@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>gavin2n — Shared Technical Artifacts &amp; Field Manuals</title>
+  <style>
+    :root {
+      --bg: #f6f4ee;
+      --surface: #ffffff;
+      --surface-tint: #f9f8f4;
+      --surface-alt: #efece3;
+      --ink: #191e26;
+      --ink-muted: #4b5563;
+      --border: #d6d1c4;
+      --border-strong: #b8b1a0;
+      --navy: #1c3b63;
+      --navy-soft: #eaf0f7;
+      --amber: #b85d12;
+      --amber-soft: #fdf3e7;
+      --success: #1c6b44;
+      --success-soft: #edf7f1;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kicker {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    h1 {
+      margin: 0 0 0.6rem;
+      font-size: 1.75rem;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .section-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin: 1.75rem 0 0.85rem;
+      border-bottom: 2px solid var(--navy);
+      padding-bottom: 0.35rem;
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    .artifact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--navy);
+      border-radius: 8px;
+      padding: 1.45rem 1.65rem;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.5rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .badge-navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: #c5d4e6;
+    }
+
+    .badge-ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #b7dec8;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: #edd0a8;
+    }
+
+    .artifact-card h2 {
+      margin: 0 0 0.55rem;
+      font-size: 1.32rem;
+      color: var(--ink);
+    }
+
+    .artifact-card p {
+      margin: 0 0 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .highlights {
+      margin: 0 0 1.15rem;
+      padding-left: 1.25rem;
+      color: var(--ink);
+      font-size: 0.94rem;
+    }
+
+    .highlights li {
+      margin-bottom: 0.32rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.58rem 1rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-tint);
+      color: var(--ink);
+    }
+
+    .btn:hover { background: var(--surface-alt); }
+
+    .btn-primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #142c4b;
+      color: #ffffff;
+    }
+
+    .btn-amber {
+      background: var(--amber-soft);
+      border-color: #e6ba8e;
+      color: var(--amber);
+    }
+
+    .btn-amber:hover {
+      background: #f9e4cb;
+      color: #8c4308;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.08em 0.35em;
+      border-radius: 3px;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    @media (max-width: 640px) {
+      .hero, .artifact-card { padding: 1.15rem 1.1rem; }
+      h1 { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="kicker">GitHub Pages Repository • gavin2n/artifacts</div>
+      <h1>Shared Technical Artifacts &amp; Field Manuals</h1>
+      <p class="lead">
+        Static workshop manuals, engineering reference dossiers, and bundled offline source libraries hosted in clean subfolders under GitHub Pages.
+      </p>
+    </header>
+
+    <div class="section-title">Published Projects</div>
+
+    <main class="artifact-grid">
+      <article class="artifact-card">
+        <div class="badge-row">
+          <span class="badge badge-navy">/vitara-body-lift-guide/</span>
+          <span class="badge badge-ok">110 Checkboxes • A4 Printable</span>
+          <span class="badge badge-amber">5 FSM PDFs + 40 Offline Docs Onboard</span>
+        </div>
+        <h2>1997 Suzuki Vitara Mk1 LWB (SV420D) — 2" Body Lift, Mount Welding &amp; Rustproofing Field Manual</h2>
+        <p>
+          Complete garage &amp; driveway technical manual for a UK RHD 5-door Mk1 Vitara running the Mazda RF 2.0 TD diesel and Aisin <code>03-72LE</code> 4-speed automatic.
+        </p>
+        <ul class="highlights">
+          <li><strong>Dedicated <code>03-72LE</code> 4AT Fitment Audit:</strong> Chassis-vs-body elevation schematic + 9-interface clearance &amp; commissioning check matrix.</li>
+          <li><strong>8-Block vs 12-Block &amp; UK BOMs:</strong> 4-route cost breakdown, Vitmods/Acetal hybrid shopping list, UK metal/paint/tool SKUs, and Mitre Saw / Pillar Drill guide.</li>
+          <li><strong>Step-by-Step Procedure &amp; MOT Welding:</strong> Phases 0–7 with verification badges, Option A/B choices, DVSA 30 cm seam-weld rules, and Dual-Track Bilt Hamber sequence.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="vitara-body-lift-guide/index.html">Open Field Manual &rarr;</a>
+          <a class="btn btn-amber" href="vitara-body-lift-guide/sources/index.html">Open Onboard Source Library (5 PDFs + 40 Docs)</a>
+        </div>
+      </article>
+
+      <!-- Future artifact cards can be appended here pointing to /<artifact-subfolder>/ -->
+    </main>
+
+    <footer>
+      Repository: <a href="https://github.com/gavin2n/artifacts" target="_blank" rel="noopener">github.com/gavin2n/artifacts</a> • Each artifact lives self-contained inside its own subfolder.
+    </footer>
+  </div>
+</body>
+</html>
